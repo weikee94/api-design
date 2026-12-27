@@ -6,6 +6,8 @@ redrawn diagrams (inline mermaid, plus hand-written SVGs where layout matters) a
 Notes are terse on purpose: bullets and comparison tables rather than prose, written to be
 re-read quickly rather than read once.
 
+中文版在 [content/zh/](content/zh/)；网站右上角可以切换中英文。
+
 ## Notes
 
 | # | Lesson | Covers |
@@ -25,6 +27,7 @@ re-read quickly rather than read once.
 
 ```
 content/            the notes — one file per lesson (the source of truth)
+content/zh/         Chinese translation, same file names — served under /zh
 content/assets/     lesson figures (hand-written SVGs)
 app/ lib/ scripts/  the Next.js + Nextra site that renders them
 ```
