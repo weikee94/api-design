@@ -11,9 +11,11 @@ linter — do not go looking for them.
 
 ```
 content/            the notes — one markdown file per lesson (the source of truth)
+content/zh/         Chinese translation of each note, same file names
 content/assets/     lesson images, one flat directory
 content/_meta.js    sidebar order and titles
-app/                Next.js App Router — layout, catch-all MDX route, 404
+app/(en)/  (zh)/    Next.js App Router — one route tree per language (`/` and `/zh`)
+app/_components/    what the two trees share: theme layout, MDX page, language switch
 lib/                remark plugin (see "Site build" below)
 scripts/            sync-assets.mjs, run automatically before dev and build
 public/assets/      GENERATED from content/assets — gitignored, never edit
@@ -30,6 +32,12 @@ public/assets/      GENERATED from content/assets — gitignored, never edit
   and enumerated properties are markdown tables (`| Type | Example | …`).
 - Notes are in English, written in the author's own compressed voice (`term(expansion)`
   inline, e.g. `SLIs(service level indicators)`).
+- **Every note has a Chinese twin in `content/zh/`** with the same file name. English is the
+  source: when a note changes, update the twin too, and add new notes to
+  `content/zh/_meta.js` as well. The language switch assumes the file names match.
+- In the Chinese notes keep technical terms in English, point images at
+  `../assets/images/NNN.svg`, and leave out `## What changed`. The SVG figures are shared
+  and stay in English; mermaid labels are translated.
 - **The existing notes contain typos** (`deisgn`, `availale`, `Explnation`, `referred ti as`).
   Leave them alone unless asked — they are the author's text, not a defect to fix in passing.
 
